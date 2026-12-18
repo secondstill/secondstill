@@ -22,10 +22,33 @@ I gave my portfolio a tiny arcade game. [Visit secondstill.dev](https://secondst
 
 The name stuck from my photography days. Someday I’d like to see my name on the ownership papers of a little café where interesting people meet and interesting things get built.
 
-*Memento mori. Memento vivere.*
 
 </details>
 
+<details>
+<summary>What I build with</summary>
+
+- **Offline AI** · Python, FastAPI, Whisper and Ollama
+- **Web and data** · JavaScript, React, PostgreSQL and SQLite
+- **Currently learning** · Rust, through [ArthaSky](https://github.com/secondstill/ArthaSky)
+
+</details>
+
+<!-- secondstill:begin -->
+![Mint snake moving across my GitHub contributions in purple](./assets/secondstill-snake.svg)
+
+<details>
+<summary>Recent public activity</summary>
+
+- 18 Dec · Updated a pull request in [secondstill.dev](https://github.com/secondstill/secondstill.dev)
+- 18 Dec · Updated a pull request in [ArthaSky](https://github.com/secondstill/ArthaSky)
+- 17 Dec · Pushed code to [neetcode-submissions](https://github.com/secondstill/neetcode-submissions)
+
+</details>
+<!-- secondstill:end -->
+
 ---
 
-[Now](https://secondstill.dev/now.html) · [LinkedIn](https://www.linkedin.com/in/bala-murali-gautham/) · [balu@secondstill.dev](mailto:balu@secondstill.dev)
+[Now](https://secondstill.dev/now.html) · [LinkedIn](https://www.linkedin.com/in/b-m-g/) · [balu@secondstill.dev](mailto:balu@secondstill.dev)
+
+<p align="center"><sub><i>Memento Mori · Memento Vivere</i></sub></p>
