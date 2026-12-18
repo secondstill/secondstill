@@ -1,0 +1,97 @@
+name: Refresh secondstill profile
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * *'
+permissions:
+  contents: write
+concurrency: secondstill-profile
+jobs:
+  refresh:
+    if: github.repository == 'secondstill/secondstill' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw the contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: secondstill
+          outputs: |
+            assets/secondstill-snake.svg?color_snake=#81f5cf&color_dots=#24213d,#514385,#8063c2,#b399ff,#eee2ff
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Update the profile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, re, subprocess
+          from pathlib import Path
+          from datetime import datetime, timedelta
+          path = Path('README.md')
+          text = path.read_text()
+          start, end = '<!-- secondstill:begin -->', '<!-- secondstill:end -->'
+          events = json.loads(subprocess.check_output(['gh','api','users/secondstill/events/public?per_page=100']))
+          recent, seen = [], set()
+          for e in events:
+              repo = e['repo']['name']
+              if repo in seen or repo.lower() == 'secondstill/secondstill' or not re.fullmatch(r'[\w.-]+/[\w.-]+',repo):
+                  continue
+              action = e.get('payload',{}).get('action')
+              verb = {'PushEvent':'Pushed code to','PullRequestEvent':'Updated a pull request in',
+                      'ReleaseEvent':'Published a release in','IssuesEvent':'Updated an issue in',
+                      'PullRequestReviewEvent':'Reviewed a pull request in'}.get(e['type'])
+              if not verb:
+                  continue
+              if action == 'opened' and e['type']=='PullRequestEvent':
+                  verb = 'Opened a pull request in'
+              day = (datetime.fromisoformat(e['created_at'].replace('Z','+00:00')) + timedelta(hours=5, minutes=30)).strftime('%d %b')
+              recent.append(f'- {day} · {verb} [{repo.split("/")[1]}](https://github.com/{repo})')
+              seen.add(repo)
+              if len(recent) == 3:
+                  break
+          activity = '\n'.join(recent) or '[Browse my public projects](https://github.com/secondstill?tab=repositories)'
+          block = f"""{start}
+          ![Mint snake moving across my GitHub contributions in purple](./assets/secondstill-snake.svg)
+
+          <details>
+          <summary>Recent public activity</summary>
+
+          {activity}
+
+          </details>
+          {end}"""
+          if start in text or end in text:
+              if text.count(start)!=1 or text.count(end)!=1 or text.index(start)>text.index(end):
+                  raise ValueError('Check the secondstill markers in README.md')
+              text = text.split(start)[0] + block + text.split(end)[1]
+          else:
+              stack = """<details>
+          <summary>What I build with</summary>
+
+          - **Offline AI** · Python, FastAPI, Whisper and Ollama
+          - **Web and data** · JavaScript, React, PostgreSQL and SQLite
+          - **Currently learning** · Rust, through [ArthaSky](https://github.com/secondstill/ArthaSky)
+
+          </details>"""
+              text = text.replace('https://www.linkedin.com/in/bala-murali-gautham/', 'https://www.linkedin.com/in/b-m-g/')
+              text = re.sub(r'(?im)^\*Memento mori\. Memento vivere\.\*\s*$', '', text)
+              before, divider, after = text.rpartition('\n---\n')
+              if not divider:
+                  before, after = text, ''
+              text = before.rstrip()+'\n\n'+stack+'\n\n'+block+'\n\n---\n\n'+after.strip()
+              if 'memento mori' not in text.lower():
+                  text += '\n\n<p align="center"><sub><i>Memento Mori · Memento Vivere</i></sub></p>'
+          path.write_text(text.rstrip()+'\n')
+          PY
+      - name: Save changed files
+        run: |
+          test -s assets/secondstill-snake.svg
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md assets/secondstill-snake.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh profile activity and contribution snake"
+            git push
+          fi
