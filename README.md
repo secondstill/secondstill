@@ -1,26 +1,31 @@
-# Bala Murali Gautham
+[![secondstill.dev — Balu, software engineer in Kochi. A purple terminal bot watches the sunset.](./assets/dusk.gif)](https://secondstill.dev/)
 
-AI & Data Science graduate from Kerala, India.
+I like figuring out how things work by building them. At Arca AI, that meant working on Malayalam speech recognition in busy clinics. At VNG Foods, it meant making sure a warehouse scanner could keep working offline in a −18°C cold store.
 
-I enjoy understanding how things work by building them.
-My interests lie in artificial intelligence, systems
-programming, quantitative finance and data visualisation.
+**[ArthaSky](https://github.com/secondstill/ArthaSky)** is where I’m learning Rust. Two weeks can start and end at the same price. How do you tell which one was a rougher ride? I’m starting with daily returns and working toward volatility and market regimes.
 
-Previously worked on speech recognition, OCR and
-AI-powered healthcare applications at ARCA AI.
+I also led development of [Quincy](https://secondstill.dev/#quincy), a workspace that turns meeting recordings into tasks and lets teams search their documents on their own network.
 
-### Currently building
+<details>
+<summary><strong>What does the little purple bot do?</strong></summary>
 
-**[ArthaSky](https://github.com/secondstill/ArthaSky)**  
-An open-source financial market observatory exploring
-market behaviour through statistical modelling,
-hidden Markov models and interactive visualisation.
+[![Bug Runner — jump over bugs and collect commits. Open the game’s homepage.](./assets/runner.gif)](https://secondstill.dev/)
 
-### Working with
+I gave my portfolio a tiny arcade game. [Visit secondstill.dev](https://secondstill.dev/) and click the bot, or press <kbd>/</kbd> and type <code>play</code>. Each green commit is worth 25 points.
 
-Python · Rust · TypeScript · SQL · Svelte · FastAPI
+[Read the game code](https://github.com/secondstill/secondstill.dev/blob/main/public/runner.js)
 
-### Elsewhere
+</details>
 
-[Email](mailto:gauthambalamurali@gmail.com) ·
-[LinkedIn](https://www.linkedin.com/in/bala-murali-gautham/)
+<details>
+<summary>Why secondstill?</summary>
+
+The name stuck from my photography days. Someday I’d like to see my name on the ownership papers of a little café where interesting people meet and interesting things get built.
+
+*Memento mori. Memento vivere.*
+
+</details>
+
+---
+
+[Now](https://secondstill.dev/now.html) · [LinkedIn](https://www.linkedin.com/in/bala-murali-gautham/) · [balu@secondstill.dev](mailto:balu@secondstill.dev)
