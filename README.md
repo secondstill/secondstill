@@ -40,8 +40,8 @@ The name stuck from my photography days. Someday I’d like to see my name on th
 <details>
 <summary>Recent public activity</summary>
 
+- 19 Dec · Pushed code to [secondstill.dev](https://github.com/secondstill/secondstill.dev)
 - 18 Dec · Pushed code to [ArthaSky](https://github.com/secondstill/ArthaSky)
-- 19 Dec · Updated a pull request in [secondstill.dev](https://github.com/secondstill/secondstill.dev)
 - 17 Dec · Pushed code to [neetcode-submissions](https://github.com/secondstill/neetcode-submissions)
 
 </details>
